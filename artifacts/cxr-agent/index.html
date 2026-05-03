@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>CXR-Agent</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">◉</div>
+          <div>
+            <h1>CXR-Agent</h1>
+            <p>AI Chest X-Ray Analysis</p>
+          </div>
+        </div>
+        <div class="status-pill">ViT + LLaMA 3.3</div>
+      </header>
+
+      <main class="layout">
+        <section class="panel upload-panel">
+          <label class="dropzone" id="dropzone">
+            <input id="fileInput" type="file" accept="image/*,.dcm" hidden />
+            <div class="dropzone-icon">⇪</div>
+            <div class="dropzone-title">Drop chest X-ray here</div>
+            <div class="dropzone-subtitle">JPEG, PNG, or DICOM (.dcm) · up to 50MB</div>
+            <div id="fileName" class="filename"></div>
+          </label>
+
+          <div class="accordion">
+            <button class="accordion-button" id="contextToggle" type="button">Patient context (optional)</button>
+            <div class="accordion-body hidden" id="contextBody">
+              <textarea id="patientContext" placeholder="e.g. 65-year-old male, smoker, presenting with cough and shortness of breath..."></textarea>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="analyzeBtn" class="primary" type="button">Analyse X-ray</button>
+            <button id="demoBtn" class="secondary" type="button">Demo</button>
+          </div>
+        </section>
+
+        <section class="panel info-panel">
+          <div class="card">
+            <h2>How it works</h2>
+            <ol>
+              <li><strong>Upload X-ray</strong><span>JPEG, PNG or DICOM (.dcm) supported</span></li>
+              <li><strong>AI Classification</strong><span>ViT model screens for pulmonary & cardiac pathologies</span></li>
+              <li><strong>Radiology Report</strong><span>LLaMA 3.3 via Groq synthesises a structured Findings / Impression / Recommendations report</span></li>
+            </ol>
+          </div>
+          <div class="warning">Research/portfolio prototype. Not FDA-cleared or CE-marked. All outputs require review by a qualified radiologist. Do not use for clinical decision-making.</div>
+        </section>
+      </main>
+
+      <section class="panel gallery-panel">
+        <button class="gallery-toggle" id="galleryToggle" type="button">
+          <span>Sample X-Ray Gallery</span>
+          <span class="badge">10 teaching cases</span>
+        </button>
+        <div class="gallery-body hidden" id="galleryBody">
+          <p class="gallery-note">Real chest X-rays paired with curated teaching conditions. Analyse to generate a Groq LLaMA 3.3 radiology report.</p>
+          <div id="galleryList" class="gallery-list"></div>
+        </div>
+      </section>
+
+      <section id="results" class="results hidden">
+        <button id="newAnalysisBtn" class="link" type="button">← New analysis</button>
+        <div id="galleryBadge" class="gallery-badge hidden"></div>
+        <div id="dicomBadge" class="dicom-badge hidden">DICOM file converted to JPEG for analysis</div>
+        <div class="results-grid">
+          <div class="panel viewer">
+            <div class="panel-header">
+              <span>Chest X-Ray</span>
+              <span id="demoFlag" class="mini-badge hidden">Demo</span>
+            </div>
+            <div class="viewer-body">
+              <img id="previewImage" alt="Chest X-ray" />
+              <div id="previewEmpty" class="empty-state">Image preview unavailable</div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="panel findings-panel">
+              <h2>Detected Findings</h2>
+              <div id="findingsList"></div>
+            </div>
+            <div class="panel report-panel">
+              <button class="panel-header report-toggle" id="reportToggle" type="button">
+                <span>Radiology Report</span>
+                <span id="reportChevron">▴</span>
+              </button>
+              <div id="reportBody" class="report-body"></div>
+            </div>
+          </div>
+        </div>
+        <div id="disclaimer" class="warning"></div>
+      </section>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
